@@ -1,0 +1,91 @@
+package cl.duoc.backend.configuracion;
+
+import cl.duoc.backend.modelo.Producto;
+import cl.duoc.backend.modelo.Rol;
+import cl.duoc.backend.modelo.Usuario;
+import cl.duoc.backend.repositorio.ProductoRepositorio;
+import cl.duoc.backend.repositorio.RolRepositorio;
+import cl.duoc.backend.repositorio.UsuarioRepositorio;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+
+@Component
+public class CargadorDatosIniciales implements CommandLineRunner {
+
+	private final RolRepositorio rolRepositorio;
+	private final UsuarioRepositorio usuarioRepositorio;
+	private final ProductoRepositorio productoRepositorio;
+	private final PasswordEncoder codificadorClaves;
+
+	public CargadorDatosIniciales(
+			RolRepositorio rolRepositorio,
+			UsuarioRepositorio usuarioRepositorio,
+			ProductoRepositorio productoRepositorio,
+			PasswordEncoder codificadorClaves) {
+		this.rolRepositorio = rolRepositorio;
+		this.usuarioRepositorio = usuarioRepositorio;
+		this.productoRepositorio = productoRepositorio;
+		this.codificadorClaves = codificadorClaves;
+	}
+
+	@Override
+	@Transactional
+	public void run(String... argumentos) {
+		Rol rolAdministrador = obtenerOCrearRol("ADMINISTRADOR");
+		Rol rolVendedor = obtenerOCrearRol("VENDEDOR");
+		Rol rolCliente = obtenerOCrearRol("CLIENTE");
+		crearUsuarioSiNoExiste("Administrador", "admin@ferreteria.cl", "Admin1234!", rolAdministrador);
+		crearUsuarioSiNoExiste("Vendedor", "vendedor@ferreteria.cl", "Vendedor1234!", rolVendedor);
+		crearUsuarioSiNoExiste("Cliente", "cliente@ferreteria.cl", "Cliente1234!", rolCliente);
+		crearProductoSiNoExiste("Martillo de acero", "Martillo con mango reforzado", "Herramientas",
+				"8990.00", 30, "https://ferreteria.cl/imagenes/martillo.jpg");
+		crearProductoSiNoExiste("Taladro eléctrico", "Taladro percutor de uso doméstico", "Herramientas",
+				"45990.00", 15, "https://ferreteria.cl/imagenes/taladro.jpg");
+		crearProductoSiNoExiste("Tornillos para madera", "Caja de tornillos galvanizados", "Fijaciones",
+				"2990.00", 100, "https://ferreteria.cl/imagenes/tornillos.jpg");
+	}
+
+	private Rol obtenerOCrearRol(String nombre) {
+		return rolRepositorio.findByNombre(nombre).orElseGet(() -> {
+			Rol rol = new Rol();
+			rol.setNombre(nombre);
+			return rolRepositorio.save(rol);
+		});
+	}
+
+	private void crearUsuarioSiNoExiste(String nombre, String correo, String clave, Rol rol) {
+		if (!usuarioRepositorio.existsByCorreo(correo)) {
+			Usuario usuario = new Usuario();
+			usuario.setNombre(nombre);
+			usuario.setCorreo(correo);
+			usuario.setClaveHash(codificadorClaves.encode(clave));
+			usuario.setActivo(true);
+			usuario.setRol(rol);
+			usuarioRepositorio.save(usuario);
+		}
+	}
+
+	private void crearProductoSiNoExiste(
+			String nombre,
+			String descripcion,
+			String categoria,
+			String precio,
+			Integer stock,
+			String imagenUrl) {
+		if (!productoRepositorio.existsByNombre(nombre)) {
+			Producto producto = new Producto();
+			producto.setNombre(nombre);
+			producto.setDescripcion(descripcion);
+			producto.setCategoria(categoria);
+			producto.setPrecio(new BigDecimal(precio));
+			producto.setStock(stock);
+			producto.setImagenUrl(imagenUrl);
+			producto.setActivo(true);
+			productoRepositorio.save(producto);
+		}
+	}
+}
