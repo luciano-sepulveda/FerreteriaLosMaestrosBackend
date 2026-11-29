@@ -31,6 +31,12 @@ public class ProductoEntradaDTO {
 	@Min(value = 0, message = "El stock no puede ser negativo")
 	private Integer stock;
 
+	@Size(max = 50, message = "El código no puede superar 50 caracteres")
+	private String codigo;
+
+	@Min(value = 0, message = "El stock mínimo no puede ser negativo")
+	private Integer stockMinimo;
+
 	@Size(max = 500, message = "La URL de imagen no puede superar 500 caracteres")
 	private String imagenUrl;
 
@@ -38,13 +44,15 @@ public class ProductoEntradaDTO {
 	}
 
 	public ProductoEntradaDTO(String nombre, String descripcion, String categoria, BigDecimal precio,
-			Integer stock, String imagenUrl) {
+			Integer stock, String imagenUrl, String codigo, Integer stockMinimo) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.categoria = categoria;
 		this.precio = precio;
 		this.stock = stock;
 		this.imagenUrl = imagenUrl;
+		this.codigo = codigo;
+		this.stockMinimo = stockMinimo;
 	}
 
 	public String getNombre() {
@@ -85,6 +93,22 @@ public class ProductoEntradaDTO {
 
 	public void setStock(Integer stock) {
 		this.stock = stock;
+	}
+
+	public String getCodigo() {
+		return codigo;
+	}
+
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}
+
+	public Integer getStockMinimo() {
+		return stockMinimo;
+	}
+
+	public void setStockMinimo(Integer stockMinimo) {
+		this.stockMinimo = stockMinimo;
 	}
 
 	public String getImagenUrl() {

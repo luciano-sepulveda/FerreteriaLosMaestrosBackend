@@ -42,11 +42,11 @@ public class CargadorDatosIniciales implements CommandLineRunner {
 		crearUsuarioSiNoExiste("Vendedor", "vendedor@ferreteria.cl", "Vendedor1234!", rolVendedor);
 		crearUsuarioSiNoExiste("Cliente", "cliente@ferreteria.cl", "Cliente1234!", rolCliente);
 		crearProductoSiNoExiste("Martillo de acero", "Martillo con mango reforzado", "Herramientas",
-				"8990.00", 30, "https://ferreteria.cl/imagenes/martillo.jpg");
+				"8990.00", 30, "https://ferreteria.cl/imagenes/martillo.jpg", "HER-001", 10);
 		crearProductoSiNoExiste("Taladro eléctrico", "Taladro percutor de uso doméstico", "Herramientas",
-				"45990.00", 15, "https://ferreteria.cl/imagenes/taladro.jpg");
+				"45990.00", 15, "https://ferreteria.cl/imagenes/taladro.jpg", "HER-002", 5);
 		crearProductoSiNoExiste("Tornillos para madera", "Caja de tornillos galvanizados", "Fijaciones",
-				"2990.00", 100, "https://ferreteria.cl/imagenes/tornillos.jpg");
+				"2990.00", 100, "https://ferreteria.cl/imagenes/tornillos.jpg", "FIJ-001", 20);
 	}
 
 	private Rol obtenerOCrearRol(String nombre) {
@@ -75,14 +75,32 @@ public class CargadorDatosIniciales implements CommandLineRunner {
 			String categoria,
 			String precio,
 			Integer stock,
-			String imagenUrl) {
-		if (!productoRepositorio.existsByNombre(nombre)) {
+			String imagenUrl,
+			String codigo,
+			Integer stockMinimo) {
+		Producto existente = productoRepositorio.findByNombre(nombre).orElse(null);
+		if (existente != null) {
+			boolean actualizado = false;
+			if (existente.getCodigo() == null) {
+				existente.setCodigo(codigo);
+				actualizado = true;
+			}
+			if (existente.getStockMinimo() == null) {
+				existente.setStockMinimo(stockMinimo);
+				actualizado = true;
+			}
+			if (actualizado) {
+				productoRepositorio.save(existente);
+			}
+		} else {
 			Producto producto = new Producto();
 			producto.setNombre(nombre);
 			producto.setDescripcion(descripcion);
 			producto.setCategoria(categoria);
 			producto.setPrecio(new BigDecimal(precio));
 			producto.setStock(stock);
+			producto.setCodigo(codigo);
+			producto.setStockMinimo(stockMinimo);
 			producto.setImagenUrl(imagenUrl);
 			producto.setActivo(true);
 			productoRepositorio.save(producto);

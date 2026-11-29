@@ -10,6 +10,8 @@ public class ProductoSalidaDTO {
 	private String categoria;
 	private BigDecimal precio;
 	private Integer stock;
+	private String codigo;
+	private Integer stockMinimo;
 	private String imagenUrl;
 	private Boolean activo;
 
@@ -17,7 +19,7 @@ public class ProductoSalidaDTO {
 	}
 
 	public ProductoSalidaDTO(Long id, String nombre, String descripcion, String categoria, BigDecimal precio,
-			Integer stock, String imagenUrl, Boolean activo) {
+			Integer stock, String imagenUrl, Boolean activo, String codigo, Integer stockMinimo) {
 		this.id = id;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
@@ -26,6 +28,8 @@ public class ProductoSalidaDTO {
 		this.stock = stock;
 		this.imagenUrl = imagenUrl;
 		this.activo = activo;
+		this.codigo = codigo;
+		this.stockMinimo = stockMinimo;
 	}
 
 	public Long getId() {
@@ -74,6 +78,22 @@ public class ProductoSalidaDTO {
 
 	public void setStock(Integer stock) {
 		this.stock = stock;
+	}
+
+	public String getCodigo() {
+		return codigo;
+	}
+
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}
+
+	public Integer getStockMinimo() {
+		return stockMinimo;
+	}
+
+	public void setStockMinimo(Integer stockMinimo) {
+		this.stockMinimo = stockMinimo;
 	}
 
 	public String getImagenUrl() {

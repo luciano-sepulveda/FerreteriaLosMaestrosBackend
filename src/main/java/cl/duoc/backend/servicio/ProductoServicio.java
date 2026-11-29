@@ -64,11 +64,14 @@ public class ProductoServicio {
 		producto.setPrecio(entrada.getPrecio());
 		producto.setStock(entrada.getStock());
 		producto.setImagenUrl(entrada.getImagenUrl());
+		producto.setCodigo(entrada.getCodigo());
+		producto.setStockMinimo(entrada.getStockMinimo());
 	}
 
 	private ProductoSalidaDTO convertirProducto(Producto producto) {
 		return new ProductoSalidaDTO(producto.getId(), producto.getNombre(), producto.getDescripcion(),
 				producto.getCategoria(), producto.getPrecio(), producto.getStock(), producto.getImagenUrl(),
-				producto.getActivo());
+				producto.getActivo(), producto.getCodigo(),
+				producto.getStockMinimo() == null ? 5 : producto.getStockMinimo());
 	}
 }
