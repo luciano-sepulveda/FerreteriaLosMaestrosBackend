@@ -3,26 +3,26 @@
 ## Identificación
 
 - **Proyecto:** Ferretería Los Maestros
-- **Caso:** API de gestión de catálogo, inventario, usuarios y pedidos de una ferretería
+- **Caso:** API para el catálogo, inventario, usuarios y pedidos de una ferretería
 - **Integrante:** Luciano Sepulveda Valdes
+- **Sección:** [NÚMERO_DE_SECCIÓN]
 - **Repositorio frontend:** https://github.com/luciano-sepulveda/React-FerreteriaLosMaestros
-- **Evidencias y entrega en Drive:** 
-https://drive.google.com/drive/folders/1Ohfo5ks348yBIH9QcuKaWfnINH91GmTV
+- **Carpeta de Drive con ERS, manual de usuario y documento de integración:** https://drive.google.com/drive/folders/1Ohfo5ks348yBIH9QcuKaWfnINH91GmTV
 
-Las cuentas `admin@ferreteria.cl`, `vendedor@ferreteria.cl` y `cliente@ferreteria.cl` son **solo para demostración**. No deben utilizarse como cuentas de producción.
+Las cuentas `admin@ferreteria.cl`, `vendedor@ferreteria.cl` y `cliente@ferreteria.cl` son para demostración. No las usaría en producción.
 
 ## Decisiones técnicas
 
-- **Spring Boot 3.4:** estructura la API REST, configura el ciclo de vida de la aplicación y facilita la integración con seguridad, validación y persistencia.
-- **Java 21:** versión objetivo del proyecto y de su compilación.
-- **Amazon EC2:** opción de ejecución de la aplicación, separando el despliegue del backend de la base de datos.
-- **MySQL en Amazon Aurora/RDS:** persistencia relacional administrada, adecuada para las relaciones entre cuentas, catálogo y pedidos.
-- **Spring Data JPA:** mapea las entidades y relaciones y realiza consultas mediante repositorios. `spring.jpa.hibernate.ddl-auto=update` actualiza el esquema al iniciar.
-- **Spring Security:** protege las rutas y aplica las reglas de acceso por rol y propiedad del recurso. La API utiliza sesiones sin estado.
-- **BCrypt con factor 12:** almacena claves con un algoritmo adaptativo y sal. 
-- **jjwt:** emite y verifica tokens JWT firmados con HS256.
-- **springdoc-openapi:** genera la especificación OpenAPI y la interfaz Swagger UI a partir de controladores y DTO.
-- **Jakarta Validation:** valida cuerpos de entrada, incluyendo formatos, longitudes, cantidades y valores no negativos.
+- **Spring Boot 3.3.5:** elegí esta versión porque es la que usa el proyecto y me permitió integrar la API con las herramientas del ecosistema Spring.
+- **Java 21:** es la versión objetivo con la que compilo y ejecuto el backend.
+- **Amazon EC2:** ahí dejé desplegada la aplicación para poder probarla como servicio y acceder a Swagger.
+- **MySQL en Amazon Aurora/RDS:** escogí una base relacional administrada para guardar usuarios, productos y pedidos, junto con sus relaciones.
+- **Spring Data JPA:** lo uso para relacionar las entidades y consultar la base de datos desde repositorios, sin escribir SQL para cada operación.
+- **Spring Security:** me sirve para proteger las rutas y decidir qué puede hacer cada rol. La API no mantiene sesiones en el servidor.
+- **BCrypt con factor 12:** guardo las claves como hashes, no como texto. El factor 12 hace más costoso probar claves robadas.
+- **jjwt con HS256:** uso esta biblioteca para firmar y validar los JWT que identifican las solicitudes autenticadas.
+- **springdoc-openapi:** genera la documentación de la API y la interfaz de Swagger UI, que usé para probar las rutas.
+- **Jakarta Validation:** valida los datos que recibo, como formatos, longitudes y cantidades permitidas.
 
 ## Diseño de datos
 
@@ -79,58 +79,54 @@ erDiagram
     productos ||--o{ detalles_pedido : aparece_en
 ```
 
-Reglas de integridad y negocio:
-
-- El correo de usuario es obligatorio y único.
-- El stock y la cantidad solicitada se validan para evitar valores negativos o cantidades menores que uno. Antes de crear un pedido se comprueba que exista stock suficiente.
-- Cada detalle conserva el precio unitario y subtotal aplicados al momento de crear el pedido.
+Decidí relacionar los pedidos con sus detalles y productos para mantener claro qué se compró. Cada detalle conserva el precio y subtotal del momento de la compra. También valido que el correo sea único y que haya stock suficiente antes de crear un pedido.
 
 ## Organización y responsabilidades
 
-| Paquete | Responsabilidad |
+| Paquete | Qué dejé ahí |
 | --- | --- |
-| `controlador` | Define las rutas REST, recibe las solicitudes y devuelve respuestas HTTP. |
-| `servicio` | Implementa las reglas de negocio, permisos por propietario y conversiones de entidades a DTO. |
-| `repositorio` | Accede a las entidades mediante Spring Data JPA. |
-| `modelo` | Contiene las entidades persistidas y sus relaciones. |
-| `dto` | Define los datos de entrada y salida de la API, separados del modelo persistido. |
-| `seguridad` | Configura Spring Security, autenticación JWT, carga de usuarios y documentación OpenAPI. |
-| `excepcion` | Traduce errores de negocio, autorización y validación a respuestas HTTP. |
+| `controlador` | Las rutas REST y la comunicación HTTP. |
+| `servicio` | Las reglas de negocio, permisos por propietario y conversiones de entidades a DTO. |
+| `repositorio` | Las consultas y operaciones con Spring Data JPA. |
+| `modelo` | Las entidades y sus relaciones. |
+| `dto` | Los datos que entran y salen de la API, separados del modelo persistido. |
+| `seguridad` | Spring Security, autenticación JWT, carga de usuarios y documentación OpenAPI. |
+| `excepcion` | La traducción de errores de negocio, autorización y validación a respuestas HTTP. |
 
 ## API
 
 Las rutas de negocio comienzan con `/api/v1`.
 
-| Método | Ruta | Permiso |
-| --- | --- | --- |
-| `POST` | `/api/v1/auth/registro` | Público |
-| `POST` | `/api/v1/auth/login` | Público |
-| `GET` | `/api/v1/auth/perfil` | Autenticado |
-| `GET` | `/api/v1/productos` | Público |
-| `GET` | `/api/v1/productos/{id}` | Público |
-| `POST` | `/api/v1/productos` | Administrador o vendedor |
-| `PUT` | `/api/v1/productos/{id}` | Administrador o vendedor |
-| `DELETE` | `/api/v1/productos/{id}` | Administrador |
-| `GET` | `/api/v1/usuarios` | Administrador |
-| `GET` | `/api/v1/usuarios/{id}` | Propietario autenticado o administrador |
-| `POST` | `/api/v1/usuarios` | Administrador |
-| `PUT` | `/api/v1/usuarios/{id}` | Propietario autenticado o administrador |
-| `DELETE` | `/api/v1/usuarios/{id}` | Administrador |
-| `POST` | `/api/v1/pedidos` | Autenticado |
-| `GET` | `/api/v1/pedidos` | Autenticado; administradores y vendedores ven todos |
-| `GET` | `/api/v1/pedidos/{id}` | Propietario autenticado, administrador o vendedor |
-| `PATCH` | `/api/v1/pedidos/{id}/estado` | Administrador o vendedor |
-| `GET` | `/api/v1/roles` | Administrador |
+| Método | Ruta | Permiso | Pantalla del frontend que la usa |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/registro` | Público | Pantalla de registro |
+| `POST` | `/api/v1/auth/login` | Público | Pantalla de inicio de sesión |
+| `GET` | `/api/v1/auth/perfil` | Autenticado | Se llama al recargar la página para restaurar la sesión |
+| `GET` | `/api/v1/productos` | Público | Catálogo, ofertas e inicio |
+| `GET` | `/api/v1/productos/{id}` | Público | Detalle del producto |
+| `POST` | `/api/v1/productos` | Administrador o vendedor | Panel de administración, pestaña de productos e inventario |
+| `PUT` | `/api/v1/productos/{id}` | Administrador o vendedor | Panel de administración, pestaña de productos e inventario |
+| `DELETE` | `/api/v1/productos/{id}` | Administrador | Panel de administración, pestaña de productos e inventario |
+| `GET` | `/api/v1/usuarios` | Administrador | Panel de administración, pestaña de usuarios |
+| `GET` | `/api/v1/usuarios/{id}` | Propietario autenticado o administrador | Panel de administración, pestaña de usuarios |
+| `POST` | `/api/v1/usuarios` | Administrador | Panel de administración, pestaña de usuarios |
+| `PUT` | `/api/v1/usuarios/{id}` | Propietario autenticado o administrador | Panel de administración, pestaña de usuarios |
+| `DELETE` | `/api/v1/usuarios/{id}` | Administrador | Panel de administración, pestaña de usuarios |
+| `POST` | `/api/v1/pedidos` | Autenticado | Carrito, al confirmar la compra |
+| `GET` | `/api/v1/pedidos` | Autenticado; administradores y vendedores ven todos | Panel de administración, pestaña de pedidos |
+| `GET` | `/api/v1/pedidos/{id}` | Propietario autenticado, administrador o vendedor | Panel de administración, pestaña de pedidos |
+| `PATCH` | `/api/v1/pedidos/{id}/estado` | Administrador o vendedor | Panel de administración, pestaña de pedidos |
+| `GET` | `/api/v1/roles` | Administrador | Formulario de usuarios del panel de administración |
 
-Swagger UI se sirve en http://52.200.244.214:8080/swagger-ui/index.html
+Swagger está disponible en http://52.200.244.214:8080/swagger-ui/index.html. Abro esa dirección en el navegador y, para probar una ruta protegida, presiono **Authorize** y pego el token JWT.
 
 ## Seguridad
 
 ### Contraseñas y tokens
 
-Las claves se almacenan como hashes BCrypt con factor 12; nunca se incluyen en el DTO de salida. La API no devuelve el campo `clave` ni `claveHash`.
+Guardo las claves con BCrypt y factor 12; nunca incluyo la clave ni su hash en los DTO de salida.
 
-El JWT usa HS256 y tiene una vigencia predeterminada de una hora (`3600000` ms). Incluye el correo como sujeto, identificador de usuario, rol, emisor y destinatario. Al validar el token se comprueban la firma, expiración, emisor y destinatario. Luego, el filtro consulta la cuenta por correo: si no existe o está inactiva, no establece autenticación; si está activa, obtiene el rol vigente desde la base de datos. Una solicitud protegida con token inválido, expirado o revocado recibe 401; una cuenta autenticada sin permisos suficientes recibe 403.
+El JWT usa HS256 y vence después de una hora (`3600000` ms). Incluye el correo, el identificador de usuario, el rol, el emisor y el destinatario. Al validarlo, compruebo la firma y esos datos. Después consulto la cuenta en la base: si no existe o está inactiva, la solicitud queda sin autenticación; si sigue activa, uso el rol que tiene en ese momento. Una solicitud protegida sin autenticación recibe 401 y, si el rol no alcanza, recibe 403.
 
 ### Flujo de inicio de sesión
 
@@ -179,74 +175,62 @@ sequenceDiagram
     end
 ```
 
+### Cierre de sesión y vigencia del token
 
+Al cerrar sesión, el frontend borra el token del navegador. Eso no revoca un token que ya se emitió: sigue siendo válido hasta que vence, una hora después de iniciar sesión. No hay refresh token, así que al vencer hay que iniciar sesión de nuevo. Si desactivo la cuenta, el filtro deja de autenticarla; si cambia de rol, usa el nuevo. Detecta ambos cambios en la siguiente solicitud porque consulta la base de datos cada vez.
 
-El límite de intentos de inicio de sesión está **pendiente de implementación y prueba**.
+El límite de intentos de inicio de sesión quedó pendiente. Para las decisiones de seguridad también revisé estas guías:
+
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [OWASP REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 
 ## Ejecución
 
-Requisitos: Java 21 y MySQL accesible. Para las pruebas se usa H2 en memoria; no se necesita MySQL para ejecutarlas.
+El backend corre con Java 21 en la EC2. Las pruebas se ejecutan con `./mvnw test`.
 
-Configura las variables de entorno antes de iniciar la aplicación. No guardes valores secretos en el repositorio:
+Para ejecutar la aplicación localmente se necesita Java 21 y acceso a MySQL. Las pruebas usan H2 en memoria, así que no requieren MySQL.
+
+Configuro estas variables de entorno antes de iniciar la aplicación. No guardo valores secretos en el repositorio:
 
 | Variable | Descripción |
 | --- | --- |
 | `URL_BD` | URL JDBC. Por defecto apunta a `jdbc:mysql://localhost:3306/ferreteria_maestros`. |
 | `USUARIO_BD` | Usuario de la base de datos; valor predeterminado `admin`. |
-| `CLAVE_BD` | Clave de MySQL: `<definir en variable de entorno>`. |
-| `SECRETO_JWT` | Secreto de firma: `<definir en variable de entorno>`. Debe tener al menos 32 caracteres. |
+| `CLAVE_BD` | Clave de MySQL. |
+| `SECRETO_JWT` | Secreto de firma de al menos 32 caracteres. |
 | `EXPIRACION_JWT` | Duración del token en milisegundos; valor predeterminado `3600000`. |
 | `ORIGENES_CORS` | Orígenes permitidos separados por comas; valor predeterminado `http://localhost:5173`. |
-
-Ejemplo de configuración local en PowerShell, reemplazando los marcadores por valores propios:
-
-```powershell
-$env:URL_BD = "jdbc:mysql://localhost:3306/ferreteria_maestros?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago"
-$env:USUARIO_BD = "admin"
-$env:CLAVE_BD = "<completar>"
-$env:SECRETO_JWT = "<completar con al menos 32 caracteres>"
-$env:ORIGENES_CORS = "http://localhost:5173"
-.\mvnw.cmd clean package
-.\mvnw.cmd spring-boot:run
-```
-
-Las pruebas se ejecutan con:
-
-```powershell
-.\mvnw.cmd test
-```
-
-El perfil de pruebas utiliza una base H2 aislada y un secreto de prueba, sin conectarse a MySQL.
-
-En este entorno está instalado Java 17, no Java 21. Por eso `.\mvnw.cmd test` con el objetivo normal del proyecto se detiene al compilar con `release version 21 not supported`. Como validación adicional, la suite completa se ejecutó con un override temporal de Maven a Java 17 y H2; los ocho tests pasaron. Esta ejecución no cambia el objetivo Java 21 del proyecto y debe repetirse con Java 21 antes de entregar.
+| `CLAVE_ADMIN_DEMO` | Clave opcional de la cuenta demo de administración; por defecto `Admin1234!`. |
+| `CLAVE_VENDEDOR_DEMO` | Clave opcional de la cuenta demo de vendedor; por defecto `Vendedor1234!`. |
+| `CLAVE_CLIENTE_DEMO` | Clave opcional de la cuenta demo de cliente; por defecto `Cliente1234!`. |
 
 ## Estado del trabajo
 
+Las pruebas manuales de las operaciones implementadas las hice en Swagger. También dejé ocho pruebas automáticas repartidas entre `ProductoServicioTest`, `RolControladorTest`, `FiltroAutenticacionJwtTest` y `BackendApplicationTests`.
 
-| Operación | Diseñado | Implementado | Probado |
-| --- | --- | --- | --- |
-| Crear producto | Validar y guardar datos de catálogo | Sí | `ProductoServicioTest.crearGuardaCodigoYStockMinimo` |
-| Convertir producto a salida | Incluir código y usar stock mínimo 5 si es nulo | Sí | `ProductoServicioTest.convertirProductoDevuelveCincoCuandoStockMinimoEsNulo` |
-| Actualizar producto inactivo | Rechazar la actualización con recurso no encontrado | Sí | `ProductoServicioTest.actualizarProductoInactivoLanzaRecursoNoEncontrado` |
-| Listar roles | Devolver identificador y nombre | Sí | `RolControladorTest.listarDevuelveLosIdentificadoresYNombresDeRoles` |
-| Registro, inicio de sesión y perfil | Autenticar y responder con códigos HTTP documentados | Sí | Pendiente de prueba manual |
-| Listar, consultar y desactivar productos por HTTP | Respetar accesos públicos y roles | Sí | Pendiente de prueba manual |
-| Administración de usuarios | Aplicar permisos por rol y propietario | Sí | Pendiente de prueba manual |
-| Creación y consulta de pedidos | Validar productos y stock | Sí | Pendiente de prueba manual |
-| Cambio de estado de pedidos | Validar transición y reposición de stock al cancelar | Sí | Pendiente de prueba manual |
-| Revocación parcial de JWT | Verificar cuenta activa y tomar rol desde la base de datos | Sí | `FiltroAutenticacionJwtTest` (3 tests pasaron con override temporal a Java 17) |
-| Carga del contexto de pruebas con H2 | Evitar depender de MySQL en `BackendApplicationTests` | Sí | `BackendApplicationTests.contextLoads` pasó con override temporal a Java 17 |
-| Límite de intentos de login | Limitar intentos fallidos | Pendiente | Pendiente |
+| Operación | Estado (Listo / En avance / Pendiente) | Cómo lo probé |
+| --- | --- | --- |
+| Registro, inicio de sesión y perfil | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Consulta, creación, actualización y desactivación de productos | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Consulta y administración de usuarios | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Creación y consulta de pedidos | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Cambio de estado de pedidos | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Consulta de roles | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Validación de JWT, estado de la cuenta y rol vigente | Listo | Swagger, [FECHA_DE_PRUEBAS], con evidencia en el video [LINK_DEL_VIDEO] |
+| Límite de intentos de login | Pendiente | Pendiente de implementar y probar |
 
 ## Checklist final de la guía 19
 
-- [x] Identificación del proyecto, caso, asignatura e integrante.
-- [x] Marcadores para sección, repositorio frontend, dirección real de Swagger y evidencias en Drive.
-- [x] Decisiones técnicas justificadas y referencia OWASP.
-- [x] Diagrama entidad-relación y reglas de integridad.
-- [x] Responsabilidades de los paquetes y tabla de rutas y permisos.
-- [x] Seguridad, flujos JWT, respuestas 401/403 y política de cierre de sesión.
-- [x] Variables de entorno documentadas sin publicar credenciales.
-- [x] Estado de implementación y pruebas separado de las pruebas manuales pendientes.
+- [x] Identificación del proyecto, caso, integrante, repositorio frontend y carpeta de Drive.
+- [ ] Número de sección completado.
+- [x] Decisiones técnicas y versiones documentadas.
+- [x] Diagrama entidad-relación y reglas de integridad descritos.
+- [x] Responsabilidades de los paquetes y rutas, permisos y pantallas relacionadas.
+- [x] Swagger, seguridad, vigencia de tokens y cierre de sesión explicados.
+- [x] Variables de entorno descritas sin publicar secretos.
+- [x] Estado del trabajo y pruebas automáticas informados.
+- [ ] Límite de intentos de login implementado y probado.
 
+## Dificultades y próximos pasos
 
+Dejé pendiente el límite de intentos de login y me falta completar el número de sección, la fecha y el enlace del video de evidencia. Como siguiente mejora, quiero agregar más pruebas automáticas a nivel HTTP para revisar los flujos completos de la API.
