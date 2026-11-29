@@ -90,7 +90,12 @@ public class ConfiguracionSeguridad {
 								escribirError(respuesta, HttpServletResponse.SC_FORBIDDEN,
 										"No tienes permiso para acceder a este recurso")))
 				.authorizeHttpRequests(autorizacion -> autorizacion
-						.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+						.requestMatchers(
+								"/v3/api-docs",
+								"/v3/api-docs/**",
+								"/swagger-ui/**",
+								"/swagger-ui.html",
+								"/swagger-resources/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
 						.anyRequest().authenticated())
