@@ -1,13 +1,16 @@
 package cl.duoc.backend.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public class DetallePedidoEntradaDTO {
 
+	@Schema(description = "Identificador del producto que se agrega", example = "1")
 	@NotNull(message = "El producto es obligatorio")
 	private Long productoId;
 
+	@Schema(description = "Unidades solicitadas del producto", example = "2")
 	@NotNull(message = "La cantidad es obligatoria")
 	@Min(value = 1, message = "La cantidad debe ser al menos 1")
 	private Integer cantidad;

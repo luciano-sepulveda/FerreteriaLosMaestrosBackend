@@ -41,7 +41,7 @@ public class ServicioJwt {
 				.expiration(new Date(ahora.getTime() + expiracionMs))
 				.claim("usuarioId", usuario.getId())
 				.claim("rol", usuario.getRol().getNombre())
-				.signWith(clave)
+				.signWith(clave, Jwts.SIG.HS256)
 				.compact();
 	}
 
