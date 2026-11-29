@@ -91,11 +91,13 @@ public class ConfiguracionSeguridad {
 										"No tienes permiso para acceder a este recurso")))
 				.authorizeHttpRequests(autorizacion -> autorizacion
 						.requestMatchers(
+								"/error",
 								"/v3/api-docs",
 								"/v3/api-docs/**",
 								"/swagger-ui/**",
 								"/swagger-ui.html",
-								"/swagger-resources/**").permitAll()
+								"/swagger-resources/**",
+								"/webjars/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/registro").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/productos/**").permitAll()
 						.anyRequest().authenticated())
