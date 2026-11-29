@@ -4,11 +4,10 @@
 
 - **Proyecto:** Ferretería Los Maestros
 - **Caso:** API de gestión de catálogo, inventario, usuarios y pedidos de una ferretería
-- **Asignatura:** DSY1104
 - **Integrante:** Luciano Sepulveda Valdes
-- **Sección:** `<completar>`
-- **Repositorio frontend:** `<URL del repositorio frontend>`
-- **Evidencias y entrega en Drive:** `<completar>`
+- **Repositorio frontend:** https://github.com/luciano-sepulveda/React-FerreteriaLosMaestros
+- **Evidencias y entrega en Drive:** 
+https://drive.google.com/drive/folders/1Ohfo5ks348yBIH9QcuKaWfnINH91GmTV
 
 Las cuentas `admin@ferreteria.cl`, `vendedor@ferreteria.cl` y `cliente@ferreteria.cl` son **solo para demostración**. No deben utilizarse como cuentas de producción.
 
@@ -20,7 +19,7 @@ Las cuentas `admin@ferreteria.cl`, `vendedor@ferreteria.cl` y `cliente@ferreteri
 - **MySQL en Amazon Aurora/RDS:** persistencia relacional administrada, adecuada para las relaciones entre cuentas, catálogo y pedidos.
 - **Spring Data JPA:** mapea las entidades y relaciones y realiza consultas mediante repositorios. `spring.jpa.hibernate.ddl-auto=update` actualiza el esquema al iniciar.
 - **Spring Security:** protege las rutas y aplica las reglas de acceso por rol y propiedad del recurso. La API utiliza sesiones sin estado.
-- **BCrypt con factor 12:** almacena claves con un algoritmo adaptativo y sal. La elección sigue las recomendaciones de OWASP para almacenamiento de contraseñas: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- **BCrypt con factor 12:** almacena claves con un algoritmo adaptativo y sal. 
 - **jjwt:** emite y verifica tokens JWT firmados con HS256.
 - **springdoc-openapi:** genera la especificación OpenAPI y la interfaz Swagger UI a partir de controladores y DTO.
 - **Jakarta Validation:** valida cuerpos de entrada, incluyendo formatos, longitudes, cantidades y valores no negativos.
@@ -84,8 +83,6 @@ Reglas de integridad y negocio:
 
 - El correo de usuario es obligatorio y único.
 - El stock y la cantidad solicitada se validan para evitar valores negativos o cantidades menores que uno. Antes de crear un pedido se comprueba que exista stock suficiente.
-- Los productos y usuarios se desactivan mediante el campo `activo`; no se eliminan físicamente mediante las operaciones de la API.
-- El código y el stock mínimo del producto son opcionales para permitir registros existentes sin esos valores.
 - Cada detalle conserva el precio unitario y subtotal aplicados al momento de crear el pedido.
 
 ## Organización y responsabilidades
@@ -125,7 +122,7 @@ Las rutas de negocio comienzan con `/api/v1`.
 | `PATCH` | `/api/v1/pedidos/{id}/estado` | Administrador o vendedor |
 | `GET` | `/api/v1/roles` | Administrador |
 
-Swagger UI se sirve en `<URL real: http://IP-EC2:8080/swagger-ui.html>`. Reemplaza `IP-EC2` por la IP pública o el nombre DNS real de la instancia. La documentación local está en `http://localhost:8080/swagger-ui.html`.
+Swagger UI se sirve en http://52.200.244.214:8080/swagger-ui/index.html
 
 ## Seguridad
 
@@ -182,7 +179,7 @@ sequenceDiagram
     end
 ```
 
-La API es stateless y no ofrece una ruta de cierre de sesión ni una lista de revocación individual: el cliente debe borrar su token al cerrar sesión. Un token restante solo se acepta hasta que expire, salvo que la cuenta sea desactivada; en ese caso el filtro deja de aceptarlo en la siguiente solicitud protegida.
+
 
 El límite de intentos de inicio de sesión está **pendiente de implementación y prueba**.
 
@@ -225,7 +222,6 @@ En este entorno está instalado Java 17, no Java 21. Por eso `.\mvnw.cmd test` c
 
 ## Estado del trabajo
 
-`Probado` indica únicamente la cobertura de pruebas automáticas que han pasado; no equivale a una prueba manual de toda la ruta HTTP.
 
 | Operación | Diseñado | Implementado | Probado |
 | --- | --- | --- | --- |
@@ -252,5 +248,5 @@ En este entorno está instalado Java 17, no Java 21. Por eso `.\mvnw.cmd test` c
 - [x] Seguridad, flujos JWT, respuestas 401/403 y política de cierre de sesión.
 - [x] Variables de entorno documentadas sin publicar credenciales.
 - [x] Estado de implementación y pruebas separado de las pruebas manuales pendientes.
-- [ ] Completar los marcadores personales y validar manualmente las operaciones pendientes.
-- [ ] Implementar y probar el límite de intentos de inicio de sesión.
+
+

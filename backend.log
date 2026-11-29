@@ -8,45 +8,30 @@
 
  :: Spring Boot ::                (v3.3.5)
 
-2026-11-29T17:33:32.337Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : Starting BackendApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 3825 (/home/ubuntu/FerreteriaLosMaestrosBackend/target/backend-0.0.1-SNAPSHOT.jar started by ubuntu in /home/ubuntu/FerreteriaLosMaestrosBackend)
-2026-11-29T17:33:32.348Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : No active profile set, falling back to 1 default profile: "default"
-2026-11-29T17:33:34.682Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-29T17:33:34.834Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 133 ms. Found 4 JPA repository interfaces.
-2026-11-29T17:33:36.133Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
-2026-11-29T17:33:36.164Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-11-29T17:33:36.165Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
-2026-11-29T17:33:36.225Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-11-29T17:33:36.227Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3725 ms
-2026-11-29T17:33:36.562Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-29T17:33:36.662Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
-2026-11-29T17:33:36.776Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-11-29T17:33:37.237Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-29T17:33:37.302Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-29T17:33:37.611Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@182e4365
-2026-11-29T17:33:37.614Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-29T17:33:39.354Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-29T17:33:39.621Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-29T17:33:40.340Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-29T17:33:41.708Z  WARN 3825 --- [ferreteria-los-maestros-backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-29T17:33:41.749Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name detallesUsuarioServicio
-2026-11-29T17:33:42.961Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
-2026-11-29T17:33:42.995Z  INFO 3825 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : Started BackendApplication in 11.838 seconds (process running for 12.968)
-2026-11-29T17:34:05.520Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-11-29T17:34:05.521Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-11-29T17:34:05.524Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2026-11-29T17:35:36.545Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-5] o.apache.coyote.http11.Http11Processor   : Error parsing HTTP request header
- Note: further occurrences of HTTP request parsing errors will be logged at DEBUG level.
-
-java.lang.IllegalArgumentException: Invalid character found in method name [0x030x000x000x130x0e0xe00x000x000x000x000x00\x10x000x080x000x030x000x000x00...]. HTTP method names must be tokens
-	at org.apache.coyote.http11.Http11InputBuffer.parseRequestLine(Http11InputBuffer.java:406) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:257) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar!/:na]
-	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
-
-2026-11-29T17:57:54.339Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-7] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 1144 ms
+2026-11-29T20:24:28.488Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : Starting BackendApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1440 (/home/ubuntu/FerreteriaLosMaestrosBackend/target/backend-0.0.1-SNAPSHOT.jar started by ubuntu in /home/ubuntu/FerreteriaLosMaestrosBackend)
+2026-11-29T20:24:28.495Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T20:24:31.773Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T20:24:31.963Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 166 ms. Found 4 JPA repository interfaces.
+2026-11-29T20:24:33.546Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-29T20:24:33.592Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T20:24:33.595Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-11-29T20:24:33.713Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-29T20:24:33.716Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5025 ms
+2026-11-29T20:24:34.150Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T20:24:34.357Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-29T20:24:34.639Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T20:24:35.362Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T20:24:35.464Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T20:24:35.911Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@789dd6bf
+2026-11-29T20:24:35.915Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T20:24:38.275Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T20:24:38.420Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T20:24:39.341Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T20:24:40.848Z  WARN 1440 --- [ferreteria-los-maestros-backend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-29T20:24:40.887Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name detallesUsuarioServicio
+2026-11-29T20:24:42.435Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-29T20:24:42.486Z  INFO 1440 --- [ferreteria-los-maestros-backend] [           main] cl.duoc.backend.BackendApplication       : Started BackendApplication in 15.269 seconds (process running for 17.31)
+2026-11-29T20:25:38.927Z  INFO 1440 --- [ferreteria-los-maestros-backend] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T20:25:38.928Z  INFO 1440 --- [ferreteria-los-maestros-backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T20:25:38.931Z  INFO 1440 --- [ferreteria-los-maestros-backend] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-29T21:05:36.234Z  INFO 1440 --- [ferreteria-los-maestros-backend] [nio-8080-exec-5] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 1348 ms
