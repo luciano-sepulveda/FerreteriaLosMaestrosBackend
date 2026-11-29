@@ -5,7 +5,6 @@
 - **Proyecto:** Ferretería Los Maestros
 - **Caso:** API para el catálogo, inventario, usuarios y pedidos de una ferretería
 - **Integrante:** Luciano Sepulveda Valdes
-- **Sección:** [NÚMERO_DE_SECCIÓN]
 - **Repositorio frontend:** https://github.com/luciano-sepulveda/React-FerreteriaLosMaestros
 - **Carpeta de Drive con ERS, manual de usuario y documento de integración:** https://drive.google.com/drive/folders/1Ohfo5ks348yBIH9QcuKaWfnINH91GmTV
 
@@ -233,4 +232,7 @@ Las pruebas manuales de las operaciones implementadas las hice en Swagger. Tambi
 
 ## Dificultades y próximos pasos
 
-Dejé pendiente el límite de intentos de login y me falta completar el número de sección, la fecha y el enlace del video de evidencia. Como siguiente mejora, quiero agregar más pruebas automáticas a nivel HTTP para revisar los flujos completos de la API.
+Dejé pendiente el límite de intentos de login 
+
+- enlace pruebas swagger
+https://drive.google.com/drive/folders/1Ohfo5ks348yBIH9QcuKaWfnINH91GmTV
