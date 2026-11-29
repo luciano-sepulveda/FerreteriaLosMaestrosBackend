@@ -49,3 +49,4 @@ java.lang.IllegalArgumentException: Invalid character found in method name [0x03
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar!/:na]
 	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
 
+2026-11-29T17:57:54.339Z  INFO 3825 --- [ferreteria-los-maestros-backend] [nio-8080-exec-7] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 1144 ms
